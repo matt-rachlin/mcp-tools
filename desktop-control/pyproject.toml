@@ -1,0 +1,29 @@
+[project]
+name = "desktop-control"
+version = "0.1.0"
+description = "MCP server for controlling the Hyprland desktop - screenshots, mouse, keyboard, window management"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp[cli]>=1.9",
+]
+
+[project.scripts]
+"desktop-control" = "desktop_control.server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.11",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
